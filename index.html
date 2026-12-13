@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TD Gaming | Pro Gaming Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-void: #07090e;
+            --bg-surface: #0e131f;
+            --bg-card: #131a2a;
+            --bg-card-hover: #182236;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --neon-cyan: #00f0ff;
+            --neon-blue: #3b82f6;
+            --neon-purple: #8b5cf6;
+            --neon-green: #10b981;
+            --border-dark: rgba(148, 163, 184, 0.14);
+            --border-glow: rgba(0, 240, 255, 0.55);
+        }
+
+        body {
+            background-color: var(--bg-void);
+            background-image:
+                radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.12) 0%, transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top RGB Accent Bar */
+        .rgb-strip {
+            height: 3px;
+            width: 100%;
+            background: linear-gradient(90deg, #00f0ff, #3b82f6, #8b5cf6, #ec4899, #00f0ff);
+            background-size: 200% 100%;
+            animation: rgbFlow 6s linear infinite;
+        }
+
+        @keyframes rgbFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Pro Gaming Navigation Bar */
+        .navbar {
+            background-color: rgba(14, 19, 31, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border: 1.5px solid var(--neon-cyan);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.25), inset 0 0 8px rgba(0, 240, 255, 0.15);
+            position: relative;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .brand-sub {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--neon-cyan);
+        }
+
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #cbd5e1;
+            background-color: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 6px 14px;
+            border-radius: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--neon-green);
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.85); }
+        }
+
+        /* Gaming Hero Banner */
+        .hero-section {
+            position: relative;
+            padding: 48px 24px;
+            border-bottom: 1px solid var(--border-dark);
+            background: linear-gradient(180deg, rgba(14, 19, 31, 0.6) 0%, rgba(7, 9, 14, 0.95) 100%);
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.4), transparent);
+        }
+
+        .hero-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            gap: 6px;
+            background-color: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: var(--neon-cyan);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .hero-container h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.3rem;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            line-height: 1.15;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-container p {
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+            max-width: 580px;
+        }
+
+        /* Main Launcher Area */
+        .main-wrapper {
+            flex: 1;
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 36px 24px 68px;
+        }
+
+        /* Toolbar & Tactical Filter Tabs */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .game-count {
+            background-color: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #60a5fa;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 1px 10px;
+            border-radius: 4px;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-dark);
+            color: var(--text-secondary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 6px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: rgba(0, 240, 255, 0.4);
+            color: #ffffff;
+            background-color: var(--bg-card);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(59, 130, 246, 0.22));
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.18);
+        }
+
+        /* Responsive Grid for Game Squares */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 24px;
+            width: 100%;
+        }
+
+        /* Pro Gaming Square Card */
+        .game-square {
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(165deg, var(--bg-card) 0%, var(--bg-surface) 100%);
+            border: 1px solid var(--border-dark);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: var(--text-primary);
+            padding: 18px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top Neon Accent Line on Card */
+        .game-square::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+
+        .card-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .game-tag {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 2px 9px;
+            border-radius: 4px;
+            background-color: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.28);
+            color: var(--neon-cyan);
+        }
+
+        .game-tag.original {
+            background-color: rgba(139, 92, 246, 0.12);
+            border-color: rgba(167, 139, 250, 0.35);
+            color: #c4b5fd;
+        }
+
+        .external-indicator {
+            color: var(--text-muted);
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        /* Touched-Up Custom Emblem Container */
+        .icon-wrapper {
+            width: 82px;
+            height: 82px;
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.18) 0%, transparent 55%),
+                radial-gradient(circle at 75% 80%, rgba(139, 92, 246, 0.16) 0%, transparent 55%),
+                linear-gradient(145deg, #162033 0%, #0b111e 100%);
+            border: 1.5px solid rgba(148, 163, 184, 0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.55),
+                inset 0 1px 1px rgba(255, 255, 255, 0.12),
+                inset 0 -4px 10px rgba(0, 0, 0, 0.45);
+            position: relative;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .icon-wrapper.purple-glow {
+            background:
+                radial-gradient(circle at 30% 25%, rgba(167, 139, 250, 0.22) 0%, transparent 55%),
+                radial-gradient(circle at 75% 80%, rgba(59, 130, 246, 0.16) 0%, transparent 55%),
+                linear-gradient(145deg, #1b1834 0%, #0b111e 100%);
+        }
+
+        .icon-wrapper.amber-glow {
+            background:
+                radial-gradient(circle at 30% 25%, rgba(251, 191, 36, 0.2) 0%, transparent 55%),
+                radial-gradient(circle at 75% 80%, rgba(239, 68, 68, 0.16) 0%, transparent 55%),
+                linear-gradient(145deg, #241b18 0%, #0b111e 100%);
+        }
+
+        .icon-wrapper.emerald-glow {
+            background:
+                radial-gradient(circle at 30% 25%, rgba(16, 185, 129, 0.22) 0%, transparent 55%),
+                radial-gradient(circle at 75% 80%, rgba(5, 150, 105, 0.16) 0%, transparent 55%),
+                linear-gradient(145deg, #102622 0%, #0b111e 100%);
+        }
+
+        .icon-wrapper svg {
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+
+        .game-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #f8fafc;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+        }
+
+        .card-footer {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-pill {
+            width: 100%;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #cbd5e1;
+            background-color: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: all 0.22s ease;
+        }
+
+        /* Hover & Active Gaming Effects */
+        .game-square:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-5px);
+            background: linear-gradient(165deg, var(--bg-card-hover) 0%, #111827 100%);
+            box-shadow: 0 16px 32px -6px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 240, 255, 0.16);
+        }
+
+        .game-square:hover::before {
+            opacity: 1;
+        }
+
+        .game-square:hover .icon-wrapper {
+            transform: scale(1.07);
+            border-color: rgba(0, 240, 255, 0.55);
+            box-shadow:
+                0 10px 24px rgba(0, 0, 0, 0.65),
+                0 0 20px rgba(0, 240, 255, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .game-square:hover .icon-wrapper svg {
+            transform: translateY(-2px);
+            filter: drop-shadow(0 6px 12px rgba(0, 240, 255, 0.3));
+        }
+
+        .game-square:hover .play-pill {
+            background: linear-gradient(90deg, #0284c7, #2563eb);
+            border-color: var(--neon-cyan);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+        }
+
+        .game-square:hover .external-indicator {
+            color: var(--neon-cyan);
+            transform: translate(2px, -2px);
+        }
+
+        .game-square:active {
+            transform: translateY(-1px);
+        }
+
+        /* Dark Pro Footer */
+        .site-footer {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-dark);
+            padding: 24px;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.825rem;
+            color: var(--text-muted);
+        }
+
+        .footer-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 540px) {
+            .navbar-container {
+                padding: 0 16px;
+            }
+            .nav-status span.status-text {
+                display: none;
+            }
+            .hero-section {
+                padding: 32px 16px;
+            }
+            .hero-container h1 {
+                font-size: 1.65rem;
+            }
+            .main-wrapper {
+                padding: 24px 16px 48px;
+            }
+            .game-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .game-square {
+                padding: 14px;
+                border-radius: 12px;
+            }
+            .icon-wrapper {
+                width: 60px;
+                height: 60px;
+                border-radius: 14px;
+            }
+            .icon-wrapper svg {
+                width: 38px;
+                height: 38px;
+            }
+            .game-title {
+                font-size: 0.98rem;
+            }
+            .play-pill {
+                font-size: 0.68rem;
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated RGB Top Accent -->
+    <div class="rgb-strip" aria-hidden="true"></div>
+
+    <!-- Pro Gaming Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="brand">
+                <div class="brand-logo">TD</div>
+                <div class="brand-text">
+                    <span class="brand-name">TD Gaming</span>
+                    <span class="brand-sub">Arcade Launcher</span>
+                </div>
+            </a>
+            <div class="nav-status" title="All game servers online">
+                <span class="status-dot"></span>
+                <span class="status-text">Servers Online</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Gaming Hero Banner -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <span class="hero-badge">&#9889; Official Game Hub</span>
+            <h1>TD Gaming</h1>
+            <p>Select any title from the library below to launch instant browser-based arcade action.</p>
+        </div>
+    </section>
+
+    <!-- Main Game Library -->
+    <main class="main-wrapper">
+        <div class="toolbar">
+            <div class="section-heading">
+                <h2>Game Library</h2>
+                <span class="game-count" id="gameCount">9</span>
+            </div>
+            <div class="filter-group" role="group" aria-label="Filter games by category">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="Arcade">Arcade</button>
+                <button type="button" class="filter-btn" data-filter="Original">Original</button>
+            </div>
+        </div>
+
+        <div class="game-grid" id="gameGrid">
+            <!-- Game 1: Rocket Asteroid Dodger (Original) -->
+            <a href="https://djaschmitz07-maker.github.io/Rocket-Asteroid-Dodger/" target="_blank" rel="noopener noreferrer" class="game-square" data-category="Original">
+                <div class="card-header">
+                    <span class="game-tag original">Original</span>
+                    <svg class="external-indicator" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                    </svg>
+                </div>
+                <div class="card-center">
+                    <div class="icon-wrapper purple-glow" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="hull1" x1="22" y1="8" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="55%" stop-color="#cbd5e1"/>
+                                    <stop offset="100%" stop-color="#64748b"/>
+                                </linearGradient>
+                                <linearGradient id="nose1" x1="26" y1="8" x2="38" y2="21" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#a78bfa"/>
+                                    <stop offset="100%" stop-color="#5b21b6"/>
+                                </linearGradient>
+                                <linearGradient id="flame1" x1="32" y1="44" x2="32" y2="58" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#fde047"/>
+                                    <stop offset="55%" stop-color="#f97316"/>
+                                    <stop offset="100%" stop-color="#dc2626"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Ambient Stars & Mini Asteroid -->
+                            <circle cx="13" cy="15" r="1.4" fill="#c4b5fd" opacity="0.85"/>
+                            <circle cx="51" cy="18" r="1.2" fill="#93c5fd" opacity="0.8"/>
+                            <circle cx="50" cy="11" r="3.2" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
+                            <!-- Classic Fins -->
+                            <path d="M22 36L13 46V52L24 45V36H22Z" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.2" stroke-linejoin="round"/>
+                            <path d="M42 36L51 46V52L40 45V36H42Z" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.2" stroke-linejoin="round"/>
+                            <!-- Metallic Hull -->
+                            <path d="M32 7C25 16.5 22 28.5 22 44H42C42 28.5 39 16.5 32 7Z" fill="url(#hull1)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Nose Cone -->
+                            <path d="M32 7C29 11 27 16 26 20.5H38C37 16 35 11 32 7Z" fill="url(#nose1)"/>
+                            <!-- Center Fuselage Stripe -->
+                            <rect x="31" y="21" width="2" height="22" fill="#94a3b8" opacity="0.5"/>
+                            <!-- Glowing Viewport -->
+                            <circle cx="32" cy="30" r="5" fill="#0ea5e9" stroke="#1e293b" stroke-width="2"/>
+                            <circle cx="30.5" cy="28.5" r="1.6" fill="#bae6fd"/>
+                            <!-- Thruster Exhaust -->
+                            <path d="M26.5 44L32 58L37.5 44H26.5Z" fill="url(#flame1)"/>
+                            <path d="M29.5 44L32 52L34.5 44H29.5Z" fill="#fef9c3"/>
+                        </svg>
+                    </div>
+                    <span class="game-title">Rocket Asteroid Dodger (Original)</span>
+                </div>
+                <div class="card-footer">
+                    <span class="play-pill">Launch Game</span>
+                </div>
+            </a>
+
+            <!-- Game 2: Rocket Asteroid Dodger 2.0 -->
+            <a href="https://djaschmitz07-maker.github.io/Rocket-Asteroid-Dodger2.0/" target="_blank" rel="noopener noreferrer" class="game-square" data-category="Arcade">
+                <div class="card-header">
+                    <span class="game-tag">Arcade</span>
+                    <svg class="external-indicator" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                    </svg>
+                </div>
+                <div class="card-center">
+                    <div class="icon-wrapper" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="hull2" x1="21" y1="6" x2="43" y2="44" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="60%" stop-color="#e2e8f0"/>
+                                    <stop offset="100%" stop-color="#94a3b8"/>
+                                </linearGradient>
+                                <linearGradient id="fin2" x1="12" y1="36" x2="23" y2="52" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#00f0ff"/>
+                                    <stop offset="100%" stop-color="#0284c7"/>
+                                </linearGradient>
+                                <linearGradient id="nose2" x1="26" y1="6" x2="38" y2="20" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#f87171"/>
+                                    <stop offset="100%" stop-color="#b91c1c"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Speed Streak Lines & Stars -->
+                            <line x1="11" y1="14" x2="11" y2="24" stroke="#00f0ff" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+                            <line x1="53" y1="12" x2="53" y2="22" stroke="#00f0ff" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+                            <circle cx="15" cy="10" r="1.2" fill="#ffffff" opacity="0.9"/>
+                            <!-- Neon Aero Fins -->
+                            <path d="M21 35L11 45V52L23 45V35H21Z" fill="url(#fin2)" stroke="#0369a1" stroke-width="1.2" stroke-linejoin="round"/>
+                            <path d="M43 35L53 45V52L41 45V35H43Z" fill="url(#fin2)" stroke="#0369a1" stroke-width="1.2" stroke-linejoin="round"/>
+                            <!-- Main Sleek Hull -->
+                            <path d="M32 6C24.5 16 21.5 28 21.5 44H42.5C42.5 28 39.5 16 32 6Z" fill="url(#hull2)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Crimson Nose Cone -->
+                            <path d="M32 6C29 10.5 27 15.5 25.8 20H38.2C37 15.5 35 10.5 32 6Z" fill="url(#nose2)"/>
+                            <!-- Cyan Racing Accents -->
+                            <path d="M23.5 38H40.5" stroke="#00f0ff" stroke-width="2"/>
+                            <!-- Cockpit Canopy -->
+                            <circle cx="32" cy="29" r="5.2" fill="#00f0ff" stroke="#0369a1" stroke-width="2"/>
+                            <circle cx="30.2" cy="27.2" r="1.7" fill="#ffffff" opacity="0.85"/>
+                            <!-- Afterburner Flame -->
+                            <path d="M25.5 44L32 59L38.5 44H25.5Z" fill="#f97316"/>
+                            <path d="M28.5 44L32 54L35.5 44H28.5Z" fill="#fde047"/>
+                        </svg>
+                    </div>
+                    <span class="game-title">Rocket Asteroid Dodger 2.0</span>
+                </div>
+                <div class="card-footer">
+                    <span class="play-pill">Launch Game</span>
+                </div>
+            </a>
+
+            <!-- Game 3: Galactic Rocket Defender -->
+            <a href="https://djaschmitz07-maker.github.io/Rocket-Galaga/" target="_blank" rel="noopener noreferrer" class="game-square" data-category="Arcade">
+                <div class="card-header">
+                    <span class="game-tag">Arcade</span>
+                    <svg class="external-indicator" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                    </svg>
+                </div>
+                <div class="card-center">
+                    <div class="icon-wrapper" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="hull3" x1="23" y1="6" x2="41" y2="44" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="65%" stop-color="#cbd5e1"/>
+                                    <stop offset="100%" stop-color="#64748b"/>
+                                </linearGradient>
+                                <linearGradient id="wing3" x1="8" y1="28" x2="24" y2="50" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#3b82f6"/>
+                                    <stop offset="100%" stop-color="#1d4ed8"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Laser Bolts Firing Upward -->
+                            <rect x="8.8" y="12" width="2.4" height="9" rx="1.2" fill="#f87171"/>
+                            <rect x="52.8" y="12" width="2.4" height="9" rx="1.2" fill="#f87171"/>
+                            <!-- Twin Wing Laser Pods -->
+                            <rect x="7.5" y="26" width="5" height="11" rx="2" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>
+                            <rect x="51.5" y="26" width="5" height="11" rx="2" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>
+                            <!-- Swept Interceptor Wings -->
+                            <path d="M24 27L8 44V50L24 44V27Z" fill="url(#wing3)" stroke="#1e3a8a" stroke-width="1.2" stroke-linejoin="round"/>
+                            <path d="M40 27L56 44V50L40 44V27Z" fill="url(#wing3)" stroke="#1e3a8a" stroke-width="1.2" stroke-linejoin="round"/>
+                            <!-- Main Starfighter Hull -->
+                            <path d="M32 6C26 14 23 26 23 44H41C41 26 38 14 32 6Z" fill="url(#hull3)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Red Nose Cone -->
+                            <path d="M32 6C29.5 9.5 27.8 14 26.8 18H37.2C36.2 14 34.5 9.5 32 6Z" fill="#dc2626"/>
+                            <!-- Glowing Canopy -->
+                            <ellipse cx="32" cy="27.5" rx="3.8" ry="6.8" fill="#00f0ff" stroke="#0369a1" stroke-width="1.5"/>
+                            <ellipse cx="30.8" cy="25.5" rx="1.2" ry="2.8" fill="#ffffff" opacity="0.8"/>
+                            <!-- Twin Thruster Flames -->
+                            <path d="M25.5 44L28 57L30.5 44H25.5Z" fill="#f97316"/>
+                            <path d="M33.5 44L36 57L38.5 44H33.5Z" fill="#f97316"/>
+                            <path d="M27 44L28 51L29 44H27Z" fill="#fde047"/>
+                            <path d="M35 44L36 51L37 44H35Z" fill="#fde047"/>
+                        </svg>
+                    </div>
+                    <span class="game-title">Galactic Rocket Defender</span>
+                </div>
+                <div class="card-footer">
+                    <span class="play-pill">Launch Game</span>
+                </div>
+            </a>
+
+            <!-- Game 4: Cannon Blast -->
+            <a href="https://djaschmitz07-maker.github.io/Cannon-blast/" target="_blank" rel="noopener noreferrer" class="game-square" data-category="Arcade">
+                <div class="card-header">
+                    <span class="game-tag">Arcade</span>
+                    <svg class="external-indicator" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                    </svg>
+                </div>
+                <div class="card-center">
+                    <div class="icon-wrapper amber-glow" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="barrel4" x1="24" y1="16" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#94a3b8"/>
+                                    <stop offset="50%" stop-color="#475569"/>
+                                    <stop offset="100%" stop-color="#1e293b"/>
+                                </linearGradient>
+                                <linearGradient id="gold4" x1="25" y1="28" x2="39" y2="32" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#fde047"/>
+                                    <stop offset="100%" stop-color="#d97706"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Glowing Cannonball & Muzzle Flash -->
+                            <circle cx="32" cy="6.5" r="4" fill="#fbbf24" stroke="#f59e0b" stroke-width="1"/>
+                            <circle cx="30.8" cy="5.3" r="1.2" fill="#fef9c3"/>
+                            <path d="M23 12L19 7M41 12L45 7M32 13V11" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+                            <!-- Heavy Iron Cannon Barrel -->
+                            <path d="M25.5 16H38.5L40.5 44H23.5L25.5 16Z" fill="url(#barrel4)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Specular Highlight on Barrel -->
+                            <path d="M28.5 19L27.5 41" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+                            <!-- Reinforced Muzzle Rim -->
+                            <rect x="23.5" y="13.5" width="17" height="5" rx="2.2" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Gold Reinforcement Bands -->
+                            <rect x="24.8" y="26" width="14.4" height="3.5" fill="url(#gold4)"/>
+                            <rect x="24.2" y="34" width="15.6" height="3" fill="url(#gold4)"/>
+                            <!-- Reinforced Wooden Carriage -->
+                            <rect x="19" y="42" width="26" height="8.5" rx="3" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+                            <!-- Left & Right Heavy Wheels -->
+                            <circle cx="19.5" cy="50.5" r="7.5" fill="#78350f" stroke="#451a03" stroke-width="2.2"/>
+                            <circle cx="19.5" cy="50.5" r="2.8" fill="#fbbf24"/>
+                            <circle cx="44.5" cy="50.5" r="7.5" fill="#78350f" stroke="#451a03" stroke-width="2.2"/>
+                            <circle cx="44.5" cy="50.5" r="2.8" fill="#fbbf24"/>
+                        </svg>
+                    </div>
+                    <span class="game-title">Cannon Blast</span>
+                </div>
+                <div class="card-footer">
+                    <span class="play-pill">Launch Game</span>
+                </div>
+            </a>
+
+            <!-- Game 5: Bridge Runner 3D -->
+            <a href="https://djaschmitz07-maker.github.io/TDG-Bridge-Runner/" target="_blank" rel="noopener noreferrer" class="game-square" data-category="Arcade">
+                <div class="card-header">
+                    <span class="game-tag">Arcade</span>
+                    <svg class="external-indicator" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                    </svg>
+                </div>
+                <div class="card-center">
+                    <div class="icon-wrapper" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="bridge5" x1="32" y1="14" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#38bdf8"/>
+                                    <stop offset="100%" stop-color="#1e3a8a"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- 3D Perspective Bridge Deck -->
+                            <path d="M23 14H41L54 56H10L23 14Z" fill="url(#bridge5)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Bridge Side Rails -->
+                            <path d="M23 14L10 56" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M41 14L54 56" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Checkered Finish Line at Horizon -->
+                            <rect x="23" y="14" width="18" height="4" fill="#ffffff"/>
+                            <rect x="23" y="14" width="4.5" height="2" fill="#0f172a"/>
+                            <rect x="32" y="14" width="4.5" height="2" fill="#0f172a"/>
+                            <rect x="27.5" y="16" width="4.5" height="2" fill="#0f172a"/>
+                            <rect x="36.5" y="16" width="4.5" height="2" fill="#0f172a"/>
+                            <!-- Squad Units (3 Soldiers Advancing) -->
+                            <circle cx="32" cy="36" r="4" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/>
+                            <path d="M26 49C26 44.5 28.5 42 32 42C35.5 42 38 44.5 38 49H26Z" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+                            <circle cx="22" cy="41" r="3.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                            <path d="M17 52C17 48.5 19 46.5 22 46.5C25 46.5 27 48.5 27 52H17Z" fill="#0284c7" stroke="#0f172a" stroke-width="1.5"/>
+                            <circle cx="42" cy="41" r="3.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+                            <path d="M37 52C37 48.5 39 46.5 42 46.5C45 46.5 47 48.5 47 52H37Z" fill="#0284c7" stroke="#0f172a" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <span class="game-title">Bridge Runner 3D</span>
+                </div>
+                <div class="card-footer">
+                    <span class="play-pill">Launch Game</span>
+                </div>
+            </a>
+
+            <!-- Game 6: Stickman to the Moon -->
+            <a href="https://djaschmitz07-maker.github.io/TDG-Stickman-to-the-Moon/" target="_blank" rel="noopener noreferrer" class="game-square" data-category="Arcade">
+                <div class="card-header">
+                    <span class="game-tag">Arcade</span>
+                    <svg class="external-indicator" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                    </svg>
+                </div>
+                <div class="card-center">
+                    <div class="icon-wrapper purple-glow" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Glowing Full Moon -->
+                            <circle cx="47" cy="16" r="10" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
+                            <circle cx="44" cy="13" r="2" fill="#fde047"/>
+                            <circle cx="50" cy="18" r="2.5" fill="#fde047"/>
+                            <!-- Stars -->
+                            <circle cx="13" cy="15" r="1.3" fill="#ffffff"/>
+                            <circle cx="24" cy="10" r="1.1" fill="#00f0ff"/>
+                            <!-- Stickman Pilot Riding Rocket -->
+                            <circle cx="21" cy="24" r="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                            <path d="M21 27.5V35M21 30L27 28M21 35L17 40" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                            <!-- Rocket Body Angled Toward Moon -->
+                            <g transform="rotate(35 32 36)">
+                                <path d="M27 42L21 49V53L28 48V42H27Z" fill="#ef4444"/>
+                                <path d="M37 42L43 49V53L36 48V42H37Z" fill="#ef4444"/>
+                                <path d="M32 16C28 23 27 32 27 46H37C37 32 36 23 32 16Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+                                <path d="M32 16C30 19 29 22 28.5 25H35.5C35 22 34 19 32 16Z" fill="#00f0ff"/>
+                                <path d="M29 46L32 57L35 46H29Z" fill="#f97316"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <span class="game-title">Stickman to the Moon</span>
+                </div>
+                <div class="card-footer">
+                    <span class="play-pill">Launch Game</span>
+                </div>
+            </a>
+
+            <!-- Game 7: Pod Hopper -->
+            <a href="https://djaschmitz07-maker.github.io/TDG-Pond-Hopper/" target="_blank" rel="noopener noreferrer" class="game-square" data-category="Arcade">
+                <div class="card-header">
+                    <span class="game-tag">Arcade</span>
+                    <svg class="external-indicator" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                    </svg>
+                </div>
+                <div class="card-center">
+                    <div class="icon-wrapper emerald-glow" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Water Ripple & Lilypad -->
+                            <ellipse cx="32" cy="49" rx="22" ry="7" fill="#065f46" stroke="#10b981" stroke-width="1.5"/>
+                            <!-- Sticky Tongue & Fly Target -->
+                            <path d="M36 33C42 29 47 22 50 17" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="51" cy="16" r="2.2" fill="#e2e8f0"/>
+                            <ellipse cx="49" cy="14" rx="2" ry="1" transform="rotate(-30 49 14)" fill="#38bdf8"/>
+                            <!-- Frog Body -->
+                            <ellipse cx="31" cy="37" rx="14" ry="11" fill="#10b981" stroke="#064e3b" stroke-width="2"/>
+                            <ellipse cx="31" cy="40" rx="9" ry="6" fill="#6ee7b7"/>
+                            <!-- Frog Eyes -->
+                            <circle cx="24" cy="26" r="5" fill="#10b981" stroke="#064e3b" stroke-width="1.8"/>
+                            <circle cx="38" cy="26" r="5" fill="#10b981" stroke="#064e3b" stroke-width="1.8"/>
+                            <circle cx="24" cy="26" r="2.6" fill="#fef08a"/>
+                            <circle cx="38" cy="26" r="2.6" fill="#fef08a"/>
+                            <circle cx="24.5" cy="26" r="1.3" fill="#0f172a"/>
+                            <circle cx="38.5" cy="26" r="1.3" fill="#0f172a"/>
+                            <!-- Crown Accent -->
+                            <path d="M27 19L29 22L31 18L33 22L35 19V23H27V19Z" fill="#fbbf24"/>
+                        </svg>
+                    </div>
+                    <span class="game-title">Pod Hopper</span>
+                </div>
+                <div class="card-footer">
+                    <span class="play-pill">Launch Game</span>
+                </div>
+            </a>
+
+            <!-- Game 8: Astro Gatherer -->
+            <a href="https://djaschmitz07-maker.github.io/TDG-Astro-Gatherer/" target="_blank" rel="noopener noreferrer" class="game-square" data-category="Arcade">
+                <div class="card-header">
+                    <span class="game-tag">Arcade</span>
+                    <svg class="external-indicator" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                    </svg>
+                </div>
+                <div class="card-center">
+                    <div class="icon-wrapper" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Mothership Blue Bay Ring -->
+                            <path d="M12 18C18 10 46 10 52 18" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M16 22C21 16 43 16 48 22" stroke="#3b82f6" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+                            <!-- Astro Rock with Crystal Ore -->
+                            <polygon points="32,20 40,24 38,32 27,32 25,24" fill="#64748b" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+                            <polygon points="31,22 35,24 33,28 29,26" fill="#00f0ff"/>
+                            <!-- Miner Harvester Ship -->
+                            <path d="M22 44L15 51V55L24 50V44H22Z" fill="#f59e0b"/>
+                            <path d="M42 44L49 51V55L40 50V44H42Z" fill="#f59e0b"/>
+                            <!-- Harvester Claw Arms -->
+                            <path d="M25 38L23 31L27 29" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M39 38L41 31L37 29" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Ship Hull -->
+                            <path d="M32 33C26 37 24 44 24 52H40C40 44 38 37 32 33Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+                            <circle cx="32" cy="43" r="3.5" fill="#00f0ff" stroke="#0369a1" stroke-width="1.5"/>
+                            <path d="M28 52L32 59L36 52H28Z" fill="#f97316"/>
+                        </svg>
+                    </div>
+                    <span class="game-title">Astro Gatherer</span>
+                </div>
+                <div class="card-footer">
+                    <span class="play-pill">Launch Game</span>
+                </div>
+            </a>
+
+            <!-- Game 9: The Happy Spider -->
+            <a href="https://djaschmitz07-maker.github.io/TDG-The-happy-spider/" target="_blank" rel="noopener noreferrer" class="game-square" data-category="Arcade">
+                <div class="card-header">
+                    <span class="game-tag">Arcade</span>
+                    <svg class="external-indicator" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                    </svg>
+                </div>
+                <div class="card-center">
+                    <div class="icon-wrapper purple-glow" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="plat9" x1="8" y1="45" x2="56" y2="54" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#38bdf8"/>
+                                    <stop offset="100%" stop-color="#1e40af"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Platformer Ground Block -->
+                            <rect x="8" y="45" width="48" height="9" rx="3.5" fill="url(#plat9)" stroke="#0f172a" stroke-width="2"/>
+                            <line x1="11" y1="46.5" x2="53" y2="46.5" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Collectible Star Above Platform -->
+                            <circle cx="50" cy="14" r="3" fill="#fde047" stroke="#eab308" stroke-width="1.2"/>
+                            <circle cx="14" cy="17" r="1.5" fill="#c084fc"/>
+                            <!-- Spider Legs Resting on Platform -->
+                            <path d="M23 29L14 23L11 28" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22 33L13 33L12 45" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M23 36L17 38L16 45" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M25 38L21 41L20 45" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <path d="M41 29L50 23L53 28" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M42 33L51 33L52 45" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M41 36L47 38L48 45" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M39 38L43 41L44 45" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- Happy Spider Body -->
+                            <circle cx="32" cy="31" r="10.5" fill="#1e1b4b" stroke="#c084fc" stroke-width="2"/>
+                            <!-- Happy Glowing Eyes & Wide Smile -->
+                            <circle cx="28.5" cy="29.5" r="2.4" fill="#00f0ff"/>
+                            <circle cx="35.5" cy="29.5" r="2.4" fill="#00f0ff"/>
+                            <path d="M28 34.5C30 37 34 37 36 34.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="game-title">The Happy Spider</span>
+                </div>
+                <div class="card-footer">
+                    <span class="play-pill">Launch Game</span>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <!-- Pro Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <span class="footer-brand">TD GAMING // 2026</span>
+            <span>Click any game tile to launch in a new tab.</span>
+        </div>
+    </footer>
+
+    <script>
+        // Category Filter Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const gameCards = document.querySelectorAll('.game-square');
+            const gameCount = document.getElementById('gameCount');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const selectedCategory = btn.getAttribute('data-filter');
+                    let visibleCount = 0;
+
+                    gameCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (selectedCategory === 'all' || cardCategory === selectedCategory) {
+                            card.style.display = 'flex';
+                            visibleCount++;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    gameCount.textContent = visibleCount;
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
